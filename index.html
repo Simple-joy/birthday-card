@@ -169,6 +169,128 @@
             flex-wrap: wrap;
         }
 
+        .hero-photo-section {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0 20px 0;
+        }
+
+        .hero-photo-frame {
+            position: relative;
+            width: 320px;
+            height: 400px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 60px rgba(255, 107, 107, 0.4),
+                0 10px 30px rgba(0, 0, 0, 0.2),
+                0 0 0 5px rgba(255, 255, 255, 0.5);
+            transition: all 0.5s ease;
+            cursor: pointer;
+            animation: heroPhotoGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes heroPhotoGlow {
+            0%, 100% {
+                box-shadow: 
+                    0 20px 60px rgba(255, 107, 107, 0.4),
+                    0 10px 30px rgba(0, 0, 0, 0.2),
+                    0 0 0 5px rgba(255, 255, 255, 0.5);
+            }
+            50% {
+                box-shadow: 
+                    0 25px 80px rgba(255, 107, 107, 0.6),
+                    0 15px 40px rgba(0, 0, 0, 0.3),
+                    0 0 0 8px rgba(255, 255, 255, 0.7),
+                    0 0 40px rgba(255, 107, 107, 0.3);
+            }
+        }
+
+        .hero-photo-frame:hover {
+            transform: translateY(-15px) scale(1.02);
+        }
+
+        .hero-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-photo-frame:hover img {
+            transform: scale(1.1);
+        }
+
+        .hero-photo-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            font-size: 1.3rem;
+            text-align: center;
+            font-weight: bold;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-photo-badge {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            color: white;
+            padding: 8px 40px;
+            font-size: 0.9rem;
+            transform: rotate(15deg);
+            box-shadow: 0 5px 20px rgba(238, 90, 90, 0.5);
+            animation: badgeBounce 1s ease-in-out infinite;
+        }
+
+        @keyframes badgeBounce {
+            0%, 100% { transform: rotate(15deg) scale(1); }
+            50% { transform: rotate(15deg) scale(1.1); }
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(300px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
         .photo-frame {
             position: relative;
             width: 280px;
@@ -1063,6 +1185,245 @@
             background: rgba(255, 255, 255, 0.4);
         }
 
+        .gift-box-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .gift-box {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            cursor: pointer;
+            animation: giftShake 2s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1);
+            animation: none;
+        }
+
+        @keyframes giftShake {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        .gift-box-body {
+            position: absolute;
+            bottom: 0;
+            width: 100px;
+            height: 70px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            border-radius: 10px;
+        }
+
+        .gift-box-lid {
+            position: absolute;
+            top: 0;
+            width: 110px;
+            height: 35px;
+            left: -5px;
+            background: linear-gradient(135deg, #ff8787, #ff6b6b);
+            border-radius: 8px;
+            transition: all 0.5s ease;
+            transform-origin: left bottom;
+        }
+
+        .gift-box.opened .gift-box-lid {
+            transform: rotate(-120deg) translateY(-20px);
+            opacity: 0;
+        }
+
+        .gift-box-ribbon-v {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 100%;
+            background: linear-gradient(90deg, #ffd700, #ffed4a);
+            z-index: 1;
+        }
+
+        .gift-box-ribbon-h {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(180deg, #ffd700, #ffed4a);
+            z-index: 2;
+        }
+
+        .gift-box-bow {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            z-index: 3;
+        }
+
+        .gift-surprise {
+            position: absolute;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            opacity: 0;
+            transition: all 0.5s ease;
+            pointer-events: none;
+        }
+
+        .gift-box.opened .gift-surprise {
+            opacity: 1;
+            animation: surpriseJump 0.5s ease-out;
+        }
+
+        @keyframes surpriseJump {
+            0% { transform: translateX(-50%) translateY(0) scale(0); }
+            50% { transform: translateX(-50%) translateY(-30px) scale(1.3); }
+            100% { transform: translateX(-50%) translateY(-20px) scale(1); }
+        }
+
+        .typewriter-text {
+            overflow: hidden;
+            border-right: 3px solid #e74c3c;
+            white-space: nowrap;
+            animation: typing 3s steps(30, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #e74c3c; }
+        }
+
+        .message-section {
+            position: relative;
+        }
+
+        .message p.typing {
+            opacity: 1 !important;
+            animation: none !important;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: none;
+        }
+
+        .wish-wall {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,236,210,0.95));
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .wish-wall-title {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+
+        .wish-input-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .wish-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid rgba(255, 154, 158, 0.3);
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .wish-input:focus {
+            border-color: #ff6b6b;
+        }
+
+        .wish-submit-btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .wish-submit-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .wishes-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .wish-item {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            animation: wishSlideIn 0.5s ease-out;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @keyframes wishSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .wish-item-heart {
+            color: #ff6b6b;
+            font-size: 1.2rem;
+        }
+
+        .wish-item-text {
+            flex: 1;
+            color: #5d4e37;
+        }
+
+        .wish-item-time {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .default-wishes {
+            margin-bottom: 15px;
+        }
+
+        .default-wish-item {
+            background: rgba(255, 107, 107, 0.1);
+            padding: 8px 15px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #5d4e37;
+        }
+
         .welcome-screen {
             position: fixed;
             top: 0;
@@ -1251,6 +1612,14 @@
                 </div>
             </div>
 
+            <div class="hero-photo-section">
+                <div class="hero-photo-frame">
+                    <img src="悦姐.jpg" alt="悦姐" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 350 400%22><rect fill=%22%23FFE4E1%22 width=%22350%22 height=%22400%22/><text x=%22175%22 y=%22200%22 text-anchor=%22middle%22 fill=%22%23333%22 font-size=%2224%22>悦姐照片</text></svg>'">
+                    <div class="hero-photo-label">👑 今天的女主角 👑</div>
+                    <div class="hero-photo-badge">🎂 生日快乐 🎂</div>
+                </div>
+            </div>
+
             <div class="photos-container" id="photosContainer">
                 <div class="photo-frame plant" data-index="0">
                     <img src="文竹.jpg" alt="文竹" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 280 350%22><rect fill=%22%2390EE90%22 width=%22280%22 height=%22350%22/><text x=%22140%22 y=%22175%22 text-anchor=%22middle%22 fill=%22%23333%22 font-size=%2220%22>文竹照片</text><text x=%22140%22 y=%22200%22 text-anchor=%22middle%22 fill=%22%23666%22 font-size=%2214%22>请替换为文竹.jpg</text></svg>'">
@@ -1278,6 +1647,39 @@
                 <p class="signature">— 爱你的家人 ❤️</p>
             </div>
 
+            <div style="text-align: center; margin: 30px 0;">
+                <p style="color: #e74c3c; font-size: 1.2rem; margin-bottom: 15px;">🎁 点击礼物盒拆开惊喜 🎁</p>
+            </div>
+            <div class="gift-box-container" id="giftBoxContainer">
+                <div class="gift-box" data-surprise="💝">
+                    <div class="gift-surprise">💝</div>
+                    <div class="gift-box-bow">🎀</div>
+                    <div class="gift-box-lid"></div>
+                    <div class="gift-box-body">
+                        <div class="gift-box-ribbon-v"></div>
+                        <div class="gift-box-ribbon-h"></div>
+                    </div>
+                </div>
+                <div class="gift-box" data-surprise="🌟">
+                    <div class="gift-surprise">🌟</div>
+                    <div class="gift-box-bow">🎀</div>
+                    <div class="gift-box-lid"></div>
+                    <div class="gift-box-body">
+                        <div class="gift-box-ribbon-v"></div>
+                        <div class="gift-box-ribbon-h"></div>
+                    </div>
+                </div>
+                <div class="gift-box" data-surprise="🎉">
+                    <div class="gift-surprise">🎉</div>
+                    <div class="gift-box-bow">🎀</div>
+                    <div class="gift-box-lid"></div>
+                    <div class="gift-box-body">
+                        <div class="gift-box-ribbon-v"></div>
+                        <div class="gift-box-ribbon-h"></div>
+                    </div>
+                </div>
+            </div>
+
             <div style="text-align: center; margin: 20px 0;">
                 <p style="color: #e74c3c; font-size: 1.2rem; margin-bottom: 10px;">🕯️ 点击蜡烛许愿 🕯️</p>
             </div>
@@ -1287,6 +1689,20 @@
                 <div class="candle"><div class="flame"></div></div>
                 <div class="candle"><div class="flame"></div></div>
                 <div class="candle"><div class="flame"></div></div>
+            </div>
+
+            <div class="wish-wall">
+                <div class="wish-wall-title">💌 祝福留言墙 💌</div>
+                <div class="wish-input-container">
+                    <input type="text" class="wish-input" id="wishInput" placeholder="写下你的祝福..." maxlength="50">
+                    <button class="wish-submit-btn" id="wishSubmitBtn">发送 ❤️</button>
+                </div>
+                <div class="default-wishes" id="defaultWishes">
+                    <div class="default-wish-item">🎂 祝悦姐生日快乐，永远年轻美丽！</div>
+                    <div class="default-wish-item">👶 小宝宝健康成长，一家人幸福美满！</div>
+                    <div class="default-wish-item">🌸 愿岁月温柔以待，一生平安喜乐！</div>
+                </div>
+                <div class="wishes-list" id="wishesList"></div>
             </div>
 
             <div class="cake-emoji">🎂🎁🎈🎉</div>
@@ -1811,6 +2227,9 @@
                         initCarousel();
                         initCandles();
                         initBlessings();
+                        initGiftBoxes();
+                        initWishWall();
+                        initTypewriter();
                         showForever18();
                     }
                 }, 1000);
@@ -1864,10 +2283,12 @@
                         photo.style.opacity = '1';
                         photo.style.transform = 'translateY(-50%) translateX(-50%) scale(1)';
                         photo.style.zIndex = '2';
+                        photo.style.filter = 'none';
                     } else {
-                        photo.style.opacity = '0.3';
-                        photo.style.transform = `translateY(-50%) translateX(${(i - index) * 120 - 50}%) scale(0.8)`;
+                        photo.style.opacity = '1';
+                        photo.style.transform = `translateY(-50%) translateX(${(i - index) * 120 - 50}%) scale(0.85)`;
                         photo.style.zIndex = '1';
+                        photo.style.filter = 'none';
                     }
                 });
                 
@@ -1931,6 +2352,178 @@
                         }
                     }
                 });
+            });
+        }
+
+        function initGiftBoxes() {
+            const giftBoxes = document.querySelectorAll('.gift-box');
+            const surprises = ['💝 爱心满满', '🌟 星光闪耀', '🎉 惊喜连连', '🎁 好运不断', '💰 财源滚滚', '🌈 彩虹人生'];
+            
+            giftBoxes.forEach((box, index) => {
+                box.addEventListener('click', function() {
+                    if (this.classList.contains('opened')) return;
+                    
+                    this.classList.add('opened');
+                    
+                    const surprise = this.querySelector('.gift-surprise');
+                    surprise.textContent = this.dataset.surprise;
+                    
+                    for (let i = 0; i < 20; i++) {
+                        setTimeout(() => {
+                            const confetti = document.createElement('div');
+                            confetti.textContent = ['🎉', '🎊', '✨', '💫', '⭐'][Math.floor(Math.random() * 5)];
+                            confetti.style.cssText = `
+                                position: fixed;
+                                left: ${event.clientX}px;
+                                top: ${event.clientY}px;
+                                font-size: ${Math.random() * 20 + 15}px;
+                                pointer-events: none;
+                                z-index: 9999;
+                                animation: confettiFall 2s ease-out forwards;
+                            `;
+                            document.body.appendChild(confetti);
+                            setTimeout(() => confetti.remove(), 2000);
+                        }, i * 50);
+                    }
+                    
+                    const allOpened = [...giftBoxes].every(b => b.classList.contains('opened'));
+                    if (allOpened) {
+                        setTimeout(() => {
+                            showSpecialMessage('🎁 恭喜你拆开了所有礼物！愿你的每一天都充满惊喜！🎁');
+                        }, 500);
+                    }
+                });
+            });
+        }
+
+        function initWishWall() {
+            const wishInput = document.getElementById('wishInput');
+            const wishSubmitBtn = document.getElementById('wishSubmitBtn');
+            const wishesList = document.getElementById('wishesList');
+            
+            const savedWishes = JSON.parse(localStorage.getItem('birthdayWishes') || '[]');
+            savedWishes.forEach(wish => addWishToList(wish.text, wish.time, false));
+            
+            function addWishToList(text, time, save = true) {
+                const wishItem = document.createElement('div');
+                wishItem.className = 'wish-item';
+                wishItem.innerHTML = `
+                    <span class="wish-item-heart">❤️</span>
+                    <span class="wish-item-text">${text}</span>
+                    <span class="wish-item-time">${time}</span>
+                `;
+                wishesList.insertBefore(wishItem, wishesList.firstChild);
+                
+                if (save) {
+                    savedWishes.unshift({ text, time });
+                    localStorage.setItem('birthdayWishes', JSON.stringify(savedWishes.slice(0, 50)));
+                }
+            }
+            
+            function submitWish() {
+                const text = wishInput.value.trim();
+                if (!text) return;
+                
+                const now = new Date();
+                const time = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+                
+                addWishToList(text, time);
+                wishInput.value = '';
+                
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.textContent = '❤️';
+                        heart.style.cssText = `
+                            position: fixed;
+                            left: ${event ? event.clientX : window.innerWidth / 2}px;
+                            top: ${event ? event.clientY : window.innerHeight / 2}px;
+                            font-size: ${Math.random() * 15 + 10}px;
+                            pointer-events: none;
+                            z-index: 9999;
+                            animation: heartFloat 1.5s ease-out forwards;
+                        `;
+                        document.body.appendChild(heart);
+                        setTimeout(() => heart.remove(), 1500);
+                    }, i * 100);
+                }
+            }
+            
+            wishSubmitBtn.addEventListener('click', submitWish);
+            wishInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') submitWish();
+            });
+        }
+
+        function initTypewriter() {
+            const messageP = document.querySelectorAll('.message p:not(.signature):not(.highlight)');
+            const highlightP = document.querySelector('.message .highlight');
+            const signatureP = document.querySelector('.message .signature');
+            
+            const allLines = [...messageP];
+            if (highlightP) allLines.push(highlightP);
+            if (signatureP) allLines.push(signatureP);
+            
+            allLines.forEach(p => {
+                p.style.opacity = '0';
+            });
+            
+            let delay = 500;
+            allLines.forEach((p, index) => {
+                const text = p.textContent;
+                p.textContent = '';
+                p.style.opacity = '1';
+                
+                setTimeout(() => {
+                    let charIndex = 0;
+                    const typeInterval = setInterval(() => {
+                        if (charIndex < text.length) {
+                            p.textContent += text[charIndex];
+                            charIndex++;
+                        } else {
+                            clearInterval(typeInterval);
+                        }
+                    }, 80);
+                }, delay);
+                
+                delay += text.length * 80 + 300;
+            });
+        }
+
+        function showSpecialMessage(msg) {
+            const overlay = document.createElement('div');
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.7);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 10000;
+            `;
+            
+            const messageBox = document.createElement('div');
+            messageBox.style.cssText = `
+                background: linear-gradient(135deg, #fff5f5, #ffe0e0);
+                padding: 40px 60px;
+                border-radius: 20px;
+                text-align: center;
+                font-size: 1.5rem;
+                color: #e74c3c;
+                box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+                animation: popIn 0.5s ease-out;
+            `;
+            messageBox.textContent = msg;
+            
+            overlay.appendChild(messageBox);
+            document.body.appendChild(overlay);
+            
+            overlay.addEventListener('click', () => {
+                overlay.style.animation = 'fadeOut 0.3s ease-out forwards';
+                setTimeout(() => overlay.remove(), 300);
             });
         }
 
